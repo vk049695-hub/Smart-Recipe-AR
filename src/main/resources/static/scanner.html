@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vegetable Scanner - Smart Recipe AR</title>
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="scanner">
+
+<nav class="navbar navbar-expand-lg sticky-top sra-navbar">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+            <img src="images/logo.svg" alt="logo" width="34" height="34">
+            Smart Recipe AR
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                <li class="nav-item"><a class="nav-link" href="index.html" data-nav="home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="scanner.html" data-nav="scanner">Scanner</a></li>
+                <li class="nav-item"><a class="nav-link" href="ingredients.html" data-nav="ingredients">My Ingredients <span id="nav-badge" class="badge">0</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="recipes.html" data-nav="recipes">Recipes</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html" data-nav="about">About</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-4">
+    <h1 class="section-title h3 mb-1">Vegetable Scanner</h1>
+    <p class="text-muted">Point your camera at a vegetable, capture a photo for AI analysis, or select manually below.</p>
+
+    <div class="row g-4">
+        <!-- Camera column -->
+        <div class="col-lg-7">
+            <div class="sra-card p-3">
+                <div class="camera-wrap">
+                    <video id="camera" autoplay muted></video>
+                    <canvas id="overlay" class="overlay"></canvas>
+                    <div id="scanline" class="scanline"></div>
+                    <div id="camera-status" class="camera-status">Camera is off</div>
+                </div>
+
+                <div id="camera-alert" class="alert alert-warning mt-3 mb-0 d-none"></div>
+
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button id="btn-start" class="btn btn-sra">&#128247; Start Camera</button>
+                    <button id="btn-capture" class="btn btn-sra-outline" disabled>&#128248; Capture &amp; Analyze</button>
+                    <button id="btn-deep-scan" class="btn btn-sra-outline" disabled>&#129302; Deep AI Scan</button>
+                    <button id="btn-stop" class="btn btn-outline-secondary d-none">Stop Camera</button>
+                </div>
+                <div id="model-status" class="form-text mt-2">Live detection models: not loaded yet.</div>
+                <div id="ai-result" class="mt-3 d-none"></div>
+            </div>
+        </div>
+
+        <!-- Detected column -->
+        <div class="col-lg-5">
+            <div class="sra-card p-3 h-100">
+                <h5 class="section-title">Detected Ingredients <span id="det-count" class="badge text-bg-secondary">0</span></h5>
+                <div id="detected-list" class="d-flex flex-wrap gap-2 my-3">
+                    <span class="text-muted small">Nothing detected yet. Use the camera or the manual grid.</span>
+                </div>
+                <hr>
+                <h5 class="section-title">Manual Selection</h5>
+                <p class="text-muted small mb-2">Tap a vegetable to add or remove it. This always works, even without a camera.</p>
+                <div id="veg-grid" class="row row-cols-3 g-2">
+                    <div class="col"><span class="skeleton"></span></div>
+                </div>
+                <div class="d-flex gap-2 mt-4">
+                    <a href="ingredients.html" class="btn btn-sra flex-grow-1">Continue &#8594; My Ingredients</a>
+                </div>
+                <div class="form-text mt-2">Your list is saved in this browser and carried to the next steps.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="sra-footer">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+        <div><strong>Smart Recipe AR</strong> - Vegetable Recognition and Recipe Recommendation</div>
+        <div>Java &#183; Spring Boot &#183; TensorFlow.js &#183; Three.js</div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/scanner.js"></script>
+</body>
+</html>

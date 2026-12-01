@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AR Cooking - Smart Recipe AR</title>
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="ar-cooking">
+
+<nav class="navbar navbar-expand-lg sticky-top sra-navbar">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+            <img src="images/logo.svg" alt="logo" width="34" height="34">
+            Smart Recipe AR
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                <li class="nav-item"><a class="nav-link" href="index.html" data-nav="home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="scanner.html" data-nav="scanner">Scanner</a></li>
+                <li class="nav-item"><a class="nav-link" href="ingredients.html" data-nav="ingredients">My Ingredients <span id="nav-badge" class="badge">0</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="recipes.html" data-nav="recipes">Recipes</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html" data-nav="about">About</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="ar-stage">
+    <video id="ar-video" class="ar-video" autoplay muted playsinline></video>
+    <canvas id="three-canvas" class="three-canvas"></canvas>
+    <div id="live-labels"></div>
+
+    <div id="hunt-reticle" class="hunt-reticle d-none">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <div class="hunt-reticle-text">Hold the ingredient inside this frame</div>
+    </div>
+
+    <div id="ar-banner" class="ar-banner">
+        <strong>AR overlay mode:</strong>
+        cards, hunt frames and holograms are virtual screen overlays anchored over the live
+        camera view (they are not spatially tracked onto real-world surfaces). Live object
+        labels appear on detected items when the model is available.
+    </div>
+
+    <div id="ar-mode-tabs" class="ar-mode-tabs">
+        <button class="ar-tab active" data-mode="cards">&#128203; Cards</button>
+        <button class="ar-tab" data-mode="hunt">&#127919; Ingredient Hunt</button>
+        <button class="ar-tab" data-mode="holo">&#128064; 3D Holograms</button>
+    </div>
+
+    <div id="ar-panel" class="ar-panel">
+        <h5 id="ar-dish-name" class="section-title mb-1">Loading...</h5>
+        <div class="text-muted small mb-2">Tap a card to mark it as added.</div>
+        <div class="progress mb-1" style="height:8px">
+            <div id="ar-progress" class="progress-bar bg-success" style="width:0%"></div>
+        </div>
+        <div id="ar-progress-text" class="text-muted small mb-3">Collected 0 of 0 required ingredients</div>
+        <div id="ar-cards"></div>
+        <div id="ar-start-wrap" class="d-grid gap-2 mt-2">
+            <button id="btn-start-cooking" class="btn btn-sra btn-lg" disabled>&#127859; Start Cooking</button>
+            <button id="btn-skip-cooking" class="btn btn-link btn-sm text-muted">start cooking anyway</button>
+        </div>
+    </div>
+
+    <div id="hunt-panel" class="ar-panel d-none">
+        <h5 class="section-title mb-1">Ingredient Hunt</h5>
+        <div class="text-muted small mb-2">Show each required ingredient to the camera inside the frame.
+            AI auto-verifies vegetables; pantry items use the confirm button.</div>
+        <div class="progress mb-1" style="height:8px">
+            <div id="hunt-progress" class="progress-bar bg-success" style="width:0%"></div>
+        </div>
+        <div id="hunt-progress-text" class="text-muted small mb-3">0 of 0 found</div>
+        <div id="hunt-target" class="hunt-target">
+            <div id="hunt-emoji" class="hunt-emoji">&#127831;</div>
+            <div id="hunt-name" class="fw-semibold"></div>
+            <div id="hunt-qty" class="text-muted small"></div>
+            <div id="hunt-status" class="hunt-status small text-muted">Waiting...</div>
+        </div>
+        <div class="d-grid gap-2 mt-2">
+            <button id="btn-hunt-found" class="btn btn-sra">&#10003; Mark as found</button>
+            <button id="btn-hunt-skip" class="btn btn-sra-outline">Skip this one</button>
+        </div>
+        <div class="form-check form-switch mt-2">
+            <input class="form-check-input" type="checkbox" id="hunt-deep" checked>
+            <label class="form-check-label small" for="hunt-deep">Deep AI verification (CLIP - recognizes
+                all 10 vegetables; downloads ~90 MB once, then cached)</label>
+        </div>
+    </div>
+
+    <div id="holo-hint" class="holo-hint d-none">
+        Drag to rotate the hologram carousel &#8226; Tap a hologram to mark it added
+    </div>
+
+    <div id="hunt-celebrate" class="hunt-celebrate d-none">
+        <div class="hunt-celebrate-card">
+            <div class="celebrate-emoji">&#127881;</div>
+            <h4 class="fw-bold">All ingredients found!</h4>
+            <p class="text-muted small mb-3">You collected every required ingredient for this dish.</p>
+            <div class="d-grid gap-2">
+                <button id="btn-celebrate-cook" class="btn btn-sra">&#127859; Start Cooking</button>
+                <button id="btn-celebrate-close" class="btn btn-sra-outline">Close</button>
+            </div>
+        </div>
+        <div id="confetti-container"></div>
+    </div>
+
+    <div id="cooking-overlay" class="cooking-overlay d-none">
+        <div class="cooking-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="chip chip-match" id="step-counter">Step 1 of 1</span>
+                <button id="btn-exit-ar" class="btn btn-outline-secondary btn-sm">&#10005; Exit AR Cooking</button>
+            </div>
+            <h4 id="step-instruction" class="mb-3">Loading steps...</h4>
+            <div class="d-flex align-items-center gap-3 flex-wrap mb-3">
+                <div class="timer-ring-wrap">
+                    <div id="timer-ring" class="timer-ring"></div>
+                    <div id="timer-display" class="timer-display">00:00</div>
+                </div>
+                <div class="d-flex gap-2">
+                    <button id="btn-timer-start" class="btn btn-sra">&#9654; Start Timer</button>
+                    <button id="btn-timer-reset" class="btn btn-sra-outline">Reset</button>
+                </div>
+                <div id="timer-hint" class="text-muted small"></div>
+            </div>
+            <div class="progress mb-3" style="height:6px">
+                <div id="cooking-progress" class="progress-bar bg-success" style="width:0%"></div>
+            </div>
+            <div class="d-flex justify-content-between">
+                <button id="btn-prev" class="btn btn-sra-outline">&#8592; Previous</button>
+                <button id="btn-next" class="btn btn-sra">Next &#8594;</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/ar-cooking.js"></script>
+</body>
+</html>

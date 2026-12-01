@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart Recipe AR - Home</title>
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+<nav class="navbar navbar-expand-lg sticky-top sra-navbar">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+            <img src="images/logo.svg" alt="logo" width="34" height="34">
+            Smart Recipe AR
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                <li class="nav-item"><a class="nav-link" href="index.html" data-nav="home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="scanner.html" data-nav="scanner">Scanner</a></li>
+                <li class="nav-item"><a class="nav-link" href="ingredients.html" data-nav="ingredients">My Ingredients <span id="nav-badge" class="badge">0</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="recipes.html" data-nav="recipes">Recipes</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html" data-nav="about">About</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="sra-hero text-center">
+    <div class="container">
+        <img src="images/logo.svg" alt="Smart Recipe AR logo" width="88" height="88" class="mb-3">
+        <h1 class="display-5 fw-bold">Smart Recipe AR</h1>
+        <p class="lead col-lg-8 mx-auto mt-3">
+            Scan the vegetables in your kitchen, instantly discover dishes you can cook with them,
+            and follow an interactive AR-style cooking guide that shows what you have and what you still need.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+            <a href="scanner.html" class="btn btn-light btn-lg px-4">&#128247; Start Scanning</a>
+            <a href="recipes.html" class="btn btn-outline-light btn-lg px-4">&#127869;&#65039; Explore Recipes</a>
+        </div>
+    </div>
+</section>
+
+<div class="container mt-5">
+    <h2 class="section-title text-center mb-4">How It Works</h2>
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="sra-card h-100 p-4 text-center">
+                <div class="ing-emoji mb-2">&#128247;</div>
+                <h5>1. Scan</h5>
+                <p class="text-muted small mb-0">Open the scanner and point your camera at vegetables, or pick them manually from the grid.</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="sra-card h-100 p-4 text-center">
+                <div class="ing-emoji mb-2">&#128269;</div>
+                <h5>2. Detect</h5>
+                <p class="text-muted small mb-0">Detected vegetables appear in My Ingredients. You can add, correct or remove any of them.</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="sra-card h-100 p-4 text-center">
+                <div class="ing-emoji mb-2">&#127858;</div>
+                <h5>3. Recommend</h5>
+                <p class="text-muted small mb-0">The matching engine ranks recipes by how many required vegetables you already have.</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="sra-card h-100 p-4 text-center">
+                <div class="ing-emoji mb-2">&#129300;</div>
+                <h5>4. AR Cook</h5>
+                <p class="text-muted small mb-0">Cook along the camera view: virtual cards show what you have, what to add, and step timers.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="sra-card p-4">
+        <h5 class="section-title mb-3">Supported Vegetables</h5>
+        <div id="supported-chips" class="d-flex flex-wrap gap-2">
+            <span class="skeleton"></span>
+        </div>
+        <p class="text-muted small mt-3 mb-0">
+            Live camera recognition combines <strong>COCO-SSD</strong> and <strong>MobileNet</strong>
+            (both pretrained, running in your browser) and reliably recognizes
+            <strong>Carrot, Cauliflower, Cabbage, Cucumber and Capsicum</strong> (+ Tomato/Lemon hints).
+            For Tomato, Onion, Potato, Brinjal and Beans use the <strong>Deep AI Scan</strong> (CLIP),
+            the capture analysis or the manual grid on the <a href="scanner.html">Scanner</a> page.
+        </p>
+    </div>
+</div>
+
+<footer class="sra-footer mt-5">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+        <div>
+            <strong>Smart Recipe AR</strong> - Augmented Reality-Based Vegetable Recognition and Recipe Recommendation System
+        </div>
+        <div>Java &#183; Spring Boot &#183; MySQL &#183; TensorFlow.js &#183; Three.js</div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

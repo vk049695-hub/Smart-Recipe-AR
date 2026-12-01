@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About - Smart Recipe AR</title>
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="about">
+
+<nav class="navbar navbar-expand-lg sticky-top sra-navbar">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+            <img src="images/logo.svg" alt="logo" width="34" height="34">
+            Smart Recipe AR
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                <li class="nav-item"><a class="nav-link" href="index.html" data-nav="home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="scanner.html" data-nav="scanner">Scanner</a></li>
+                <li class="nav-item"><a class="nav-link" href="ingredients.html" data-nav="ingredients">My Ingredients <span id="nav-badge" class="badge">0</span></a></li>
+                <li class="nav-item"><a class="nav-link" href="recipes.html" data-nav="recipes">Recipes</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html" data-nav="about">About</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <h1 class="section-title">About This Project</h1>
+            <p class="lead mt-3">
+                Smart Recipe AR is an Augmented Reality-based Vegetable Recognition and Recipe
+                Recommendation System. Users scan the vegetables they already have, get dish
+                suggestions ranked by how many required vegetables are available, and then cook
+                along an interactive camera view that separates <strong>what you have</strong> from
+                <strong>what you still need</strong>.
+            </p>
+
+            <h5 class="section-title mt-4">The Workflow</h5>
+            <ol>
+                <li><strong>Scan</strong> - open the camera; recognized vegetables (or manual picks) go to My Ingredients.</li>
+                <li><strong>Recommend</strong> - the Java matching service compares your vegetables with every recipe's required vegetables and ranks by match percentage.</li>
+                <li><strong>Select</strong> - the recipe detail page shows required quantities, what you already have, and what is missing.</li>
+                <li><strong>AR Cook</strong> - the camera stays visible while virtual ingredient cards and step instructions are overlaid on top of it; tap cards to mark them as added and watch the progress bar.</li>
+            </ol>
+
+            <h5 class="section-title mt-4">Honest Technology Notes</h5>
+            <ul>
+                <li><strong>AR mode</strong> uses browser-based camera overlays (the camera feed stays visible behind the interface). It does <em>not</em> place virtual objects onto real kitchen surfaces - no claim of spatial tracking is made.</li>
+                <li><strong>Recognition</strong> runs three on-device mechanisms: (a) pretrained COCO-SSD object detection (carrot, plus broccoli mapped to the visually similar cauliflower), (b) a pretrained MobileNet ImageNet classifier (cauliflower, cabbage, cucumber, capsicum, plus tomato/lemon hints), and (c) an optional "Deep AI Scan" using a pretrained CLIP zero-shot model that recognizes all 10 supported vegetables including tomato, onion and potato - no vegetable-specific model was trained by this project, and every AI suggestion is verified by the user, by design. A backend color-heuristic engine remains as the offline fallback.</li>
+                <li><strong>AR activities</strong> use honest camera-overlay AR (no spatial tracking): ingredient cards, an <em>Ingredient Hunt</em> game where the AI verifies each vegetable you show to the camera, a draggable interactive 3D hologram carousel (Three.js), live detection labels, and a cooking mode with step timers and a progress ring.</li>
+                <li>The backend recognition service is <strong>modular</strong>: implementing the <code>RecognitionEngine</code> interface and training a custom vegetable classifier is documented in the README.</li>
+            </ul>
+
+            <h5 class="section-title mt-4">Recipe Matching Algorithm</h5>
+            <p>
+                For every recipe, required (non-optional) <em>vegetable-category</em> ingredients are compared with the
+                user's list (with regional aliases such as aloo, pyaz, baingan normalized). The match percentage is
+                <code>100 &times; matched / required</code>. Spices, oil and other pantry items are reported separately
+                as additional ingredients and never reduce the score. Optional ingredients never count as mandatory.
+            </p>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="sra-card p-4 mb-4">
+                <h5 class="section-title">Tech Stack</h5>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <span class="chip chip-match">Java 17</span>
+                    <span class="chip chip-match">Spring Boot 3</span>
+                    <span class="chip chip-match">Spring Data JPA</span>
+                    <span class="chip chip-match">MySQL</span>
+                    <span class="chip chip-additional">H2 (demo fallback)</span>
+                    <span class="chip chip-match">Maven</span>
+                    <span class="chip chip-additional">Bootstrap 5</span>
+                    <span class="chip chip-additional">TensorFlow.js</span>
+                    <span class="chip chip-additional">Three.js</span>
+                    <span class="chip chip-additional">WebRTC getUserMedia</span>
+                </div>
+            </div>
+            <div class="sra-card p-4 mb-4">
+                <h5 class="section-title">REST APIs</h5>
+                <ul class="small mb-0 font-monospace">
+                    <li>GET /api/recipes</li>
+                    <li>GET /api/recipes/{id}</li>
+                    <li>POST /api/recipes/recommend</li>
+                    <li>POST /api/ingredients/recognize</li>
+                    <li>GET /api/ingredients</li>
+                    <li>GET /api/recipes/{id}/ingredients</li>
+                    <li>GET /api/recipes/{id}/steps</li>
+                    <li>GET /api/health</li>
+                </ul>
+            </div>
+            <div class="sra-card p-4">
+                <h5 class="section-title">Database</h5>
+                <p class="small text-muted mb-0">Five relational tables with foreign keys:
+                    users, recipes, ingredients, recipe_ingredients (with quantities and optional flags)
+                    and cooking_steps. 23 recipes and 43 ingredients are seeded automatically on first run.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="sra-footer">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+        <div><strong>Smart Recipe AR</strong> - Vegetable Recognition and Recipe Recommendation</div>
+        <div>Java &#183; Spring Boot &#183; TensorFlow.js &#183; Three.js</div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
