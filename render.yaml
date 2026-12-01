@@ -1,0 +1,11 @@
+# Render Blueprint: deploys Smart Recipe AR as a free web service.
+# The h2 profile keeps the demo self-contained (data reseeds on restart).
+services:
+  - type: web
+    name: smart-recipe-ar
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: h2

@@ -280,7 +280,32 @@ credentials (default seeded: root/root).
 
 ---
 
-## 10. Troubleshooting
+## 10. Deploy to the Internet (Render, free tier)
+
+The repo contains everything needed for a one-click cloud deploy:
+`Dockerfile` (multi-stage Maven + JDK 21 build) and `render.yaml` (Render Blueprint).
+
+1. Push this repo to GitHub (already done: `github.com/vk049695-hub/Smart-Recipe-AR`).
+2. Go to <https://render.com> → sign in **with GitHub** (free account).
+3. **New +** → **Blueprint** → select the `Smart-Recipe-AR` repository → **Apply**.
+   (Or: **New +** → **Web Service** → pick the repo → Runtime *Docker* → Create.)
+4. Render builds the Docker image and starts the app with the `h2` profile
+   (`render.yaml` sets `SPRING_PROFILES_ACTIVE=h2`), then gives you a public
+   HTTPS URL like `https://smart-recipe-ar.onrender.com` — camera scanning works
+   there because the site is HTTPS.
+
+Free-tier notes:
+
+- The instance **sleeps after ~15 minutes of inactivity**; the first request after
+  a sleep takes ~1 minute to cold-start.
+- The `h2` profile keeps the demo self-contained: recipes/ingredients **reseed
+  automatically on every restart**, but registered users and any data added at
+  runtime are not persisted. For real persistence attach an external MySQL
+  (e.g. Aiven free tier) and set `SPRING_PROFILES_ACTIVE=mysql` plus
+  `SPRING_DATASOURCE_URL/USERNAME/PASSWORD` environment variables instead.
+- Every `git push` to `main` triggers an automatic redeploy.
+
+## 11. Troubleshooting
 
 | Problem | Fix |
 |---|---|
